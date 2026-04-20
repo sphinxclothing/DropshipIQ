@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DropshipIQ — India Summer 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060608;--s1:#0d0d12;--s2:#13131a;--s3:#1a1a24;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#eeeae3;--muted:#666672;--muted2:#999;
+  --orange:#ff5c1a;--green:#00e87a;--yellow:#ffd166;
+  --purple:#a78bfa;--blue:#38bdf8;--pink:#f472b6;
+  --orange-glow:rgba(255,92,26,0.25);--green-glow:rgba(0,232,122,0.2);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;cursor:none}
+#cursor{position:fixed;width:10px;height:10px;background:var(--orange);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;mix-blend-mode:screen}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(255,92,26,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;mix-blend-mode:screen}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;background:rgba(6,6,8,.7);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);transition:padding .3s}
+nav.scrolled{padding:.7rem 2.5rem;background:rgba(6,6,8,.92)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;background:linear-gradient(135deg,var(--orange),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--orange);transition:width .25s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--orange);color:#fff;padding:8px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 0 20px var(--orange-glow);transition:transform .15s,box-shadow .15s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 30px var(--orange-glow)}
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 2.5rem 5rem;position:relative;overflow:hidden;z-index:1}
+.hero-orb1{position:absolute;top:-10%;right:-5%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,92,26,.12) 0%,transparent 70%);filter:blur(40px);animation:orbFloat 8s ease-in-out infinite}
+.hero-orb2{position:absolute;bottom:-10%;left:5%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,232,122,.08) 0%,transparent 70%);filter:blur(40px);animation:orbFloat 10s ease-in-out infinite reverse}
+@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+.hero-content{position:relative;z-index:2;max-width:980px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(255,92,26,.1);border:1px solid rgba(255,92,26,.25);color:var(--orange);padding:7px 16px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2rem;animation:fadeUp .8s ease both}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(40px,6.5vw,82px);font-weight:800;line-height:1.0;letter-spacing:-3px;margin-bottom:1.5rem;animation:fadeUp .9s .1s ease both}
+.hero h1 .grad{background:linear-gradient(135deg,var(--orange) 0%,var(--yellow) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1 .stroke{-webkit-text-stroke:1px rgba(255,255,255,.2);-webkit-text-fill-color:transparent}
+.hero-sub{font-size:18px;color:var(--muted2);max-width:580px;margin-bottom:3rem;line-height:1.7;font-weight:300;animation:fadeUp 1s .2s ease both}
+.hero-stats{display:flex;margin-bottom:3.5rem;animation:fadeUp 1s .3s ease both;border:1px solid var(--border);border-radius:14px;overflow:hidden;width:fit-content}
+.hstat{padding:1.25rem 2rem;border-right:1px solid var(--border)}
+.hstat:last-child{border-right:none}
+.hstat-num{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;letter-spacing:-1px;color:var(--text)}
+.hstat-lbl{font-size:11px;color:var(--muted);margin-top:2px}
+.hero-ctas{display:flex;gap:14px;animation:fadeUp 1s .4s ease both}
+.btn-primary{background:var(--orange);color:#fff;border:none;padding:15px 32px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .15s;box-shadow:0 0 40px var(--orange-glow);font-family:'Space Grotesk',sans-serif}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 50px var(--orange-glow)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border2);padding:15px 32px;border-radius:10px;font-size:15px;font-weight:500;text-decoration:none;display:inline-block;transition:all .2s;font-family:'Space Grotesk',sans-serif}
+.btn-ghost:hover{border-color:rgba(255,255,255,.3);background:var(--s2)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+section{padding:7rem 2.5rem;position:relative;z-index:2}
+.container{max-width:1160px;margin:0 auto}
+.section-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);margin-bottom:.6rem;display:flex;align-items:center;gap:8px}
+.section-label::before{content:'';display:inline-block;width:20px;height:1px;background:var(--orange)}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,52px);font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin-bottom:1rem}
+.section-sub{color:var(--muted2);max-width:520px;margin-bottom:4rem;font-size:15px;font-weight:300}
+
+/* ════ FLOWCHART ════ */
+#steps{background:var(--s1)}
+.flow-outer{padding:2rem 0 3rem;overflow-x:auto}
+.flow-canvas{min-width:700px;display:flex;flex-direction:column;align-items:center;gap:0;position:relative}
+/* ROW */
+.flow-row{display:flex;align-items:center;justify-content:center;gap:0}
+/* NODE */
+.flow-node{
+  width:190px;flex-shrink:0;background:var(--s2);
+  border:1px solid var(--border2);border-radius:18px;
+  padding:1.4rem 1.2rem;position:relative;cursor:pointer;
+  transition:border-color .3s,transform .3s,box-shadow .3s;overflow:hidden;
+  user-select:none;
+}
+.flow-node::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.flow-node:hover{transform:translateY(-5px) scale(1.03)}
+.flow-node:hover::before{transform:scaleX(1)}
+.flow-node.active::before{transform:scaleX(1)}
+.flow-node.active{transform:translateY(-5px) scale(1.03)}
+@keyframes borderPulse{0%,100%{opacity:.7}50%{opacity:.2}}
+.node-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.node-icon{font-size:24px}
+.node-num{font-size:9px;font-weight:800;letter-spacing:2px;color:var(--muted)}
+.node-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;line-height:1.25;margin-bottom:5px}
+.node-sub{font-size:11px;color:var(--muted);line-height:1.4}
+.node-badge{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:8px;margin-top:10px;border:1px solid}
+/* HORIZONTAL CONNECTOR */
+.h-conn{width:56px;flex-shrink:0;display:flex;align-items:center;position:relative}
+.h-conn .h-line{flex:1;height:1px;background:var(--border2);position:relative;overflow:visible}
+.h-conn .h-arrow{color:var(--muted);font-size:12px;flex-shrink:0;margin-left:-1px}
+.h-conn .h-dot{position:absolute;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px var(--orange);opacity:0}
+.h-conn.active-conn .h-line{background:var(--orange)}
+.h-conn.active-conn .h-arrow{color:var(--orange)}
+.h-conn.active-conn .h-dot{animation:moveDotH 1.4s linear infinite}
+@keyframes moveDotH{0%{left:-7px;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(100% + 7px);opacity:0}}
+/* VERTICAL CONNECTOR */
+.v-conn{display:flex;flex-direction:column;align-items:center;height:60px;position:relative}
+.v-conn .v-line{width:1px;flex:1;background:var(--border2)}
+.v-conn .v-arrow{color:var(--muted);font-size:12px}
+.v-conn .v-dot{position:absolute;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px var(--orange);opacity:0}
+.v-conn.active-conn .v-line{background:var(--orange)}
+.v-conn.active-conn .v-arrow{color:var(--orange)}
+.v-conn.active-conn .v-dot{animation:moveDotV 1.4s linear infinite}
+@keyframes moveDotV{0%{top:-7px;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:calc(100% + 7px);opacity:0}}
+/* zigzag connector row */
+.zigzag-row{display:flex;align-items:center;justify-content:flex-end;width:calc(190px*3 + 56px*2);position:relative}
+.zz-line-h{height:1px;background:var(--border2);flex:1;max-width:50px}
+.zz-corner{width:14px;height:40px;border-right:1px solid var(--border2);border-bottom:1px solid var(--border2);border-radius:0 0 8px 0;flex-shrink:0}
+/* DETAIL PANEL */
+.flow-detail{
+  background:var(--s2);border:1px solid var(--border2);border-radius:20px;
+  padding:2rem 2.5rem;margin-top:2rem;width:100%;
+  display:none;animation:slideDown .35s cubic-bezier(.22,1,.36,1) both;
+}
+.flow-detail.open{display:block}
+@keyframes slideDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+.detail-header{display:flex;align-items:center;gap:16px;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.detail-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.detail-step-num{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.detail-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800}
+.detail-desc{color:var(--muted2);font-size:14px;margin-bottom:1.5rem;line-height:1.7;max-width:720px}
+.detail-actions{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem}
+.d-action{background:var(--s3);border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;font-size:13px;color:#ccc;line-height:1.5;transition:border-color .2s}
+.d-action:hover{border-color:var(--border2)}
+.a-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;color:#fff;margin-top:1px}
+.tools-chips{display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--muted2)}
+.tool-chip::before{content:'⚡ ';font-size:10px}
+.detail-close{margin-left:auto;background:none;border:1px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-family:'Space Grotesk',sans-serif;transition:all .2s}
+.detail-close:hover{border-color:var(--orange);color:var(--orange)}
+/* PRODUCTS */
+#products{background:var(--bg)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.prod-card{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:1.5rem;position:relative;overflow:hidden;cursor:pointer;transition:border-color .25s,transform .25s}
+.prod-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.top-bar{position:absolute;top:0;left:0;right:0;height:2px;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.prod-card:hover .top-bar{transform:scaleX(1)}
+.prod-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.prod-num{font-family:'Syne',sans-serif;font-size:10px;font-weight:800;letter-spacing:2px;color:var(--muted)}
+.sat-tag{font-size:9px;font-weight:800;padding:3px 9px;border-radius:10px;letter-spacing:.8px;text-transform:uppercase}
+.sat-low{background:rgba(0,232,122,.1);color:var(--green);border:1px solid rgba(0,232,122,.2)}
+.sat-med{background:rgba(255,209,102,.1);color:var(--yellow);border:1px solid rgba(255,209,102,.2)}
+.prod-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;line-height:1.25;margin-bottom:4px}
+.prod-cat{font-size:11px;color:var(--muted);margin-bottom:10px}
+.prod-price{font-size:20px;font-weight:700;color:var(--green);margin-bottom:12px;font-family:'Syne',sans-serif;letter-spacing:-.5px}
+.prod-why{font-size:13px;color:var(--muted2);line-height:1.55;margin-bottom:14px}
+.kws-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.kw-tag{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:20px;padding:2px 9px;font-size:11px;color:var(--muted);transition:border-color .2s,color .2s}
+.kw-tag:hover{border-color:var(--orange);color:var(--orange)}
+.hooks-block{background:rgba(255,255,255,.025);border-radius:10px;padding:12px 14px;border:1px solid var(--border)}
+.hooks-label{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+.hook-line{font-size:12px;color:#bbb;padding:6px 0;border-top:1px solid var(--border);line-height:1.45}
+.hook-line:first-of-type{border-top:none;padding-top:0}
+/* KEYWORDS */
+#keywords{background:var(--s1)}
+.kw-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.kw-box{background:var(--s2);border:1px solid var(--border);border-radius:16px;padding:1.75rem}
+.kw-box h3{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:1.25rem}
+.kw-list{list-style:none}
+.kw-list li{font-size:13px;color:#aaa;padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;transition:color .2s}
+.kw-list li:hover{color:var(--text)}
+.kw-list li:last-child{border-bottom:none}
+.kw-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0}
+.kw-right{display:grid;gap:20px}
+.htag-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.htag{background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.18);color:var(--blue);border-radius:20px;padding:4px 11px;font-size:12px;font-weight:500;transition:all .2s;cursor:default}
+.htag:hover{background:rgba(56,189,248,.15);transform:translateY(-1px)}
+.impulse-list{display:grid;gap:8px}
+.impulse-item{background:rgba(255,92,26,.06);border-left:2px solid var(--orange);border-radius:0 10px 10px 0;padding:11px 16px;font-size:13px;color:#ccc;transition:background .2s}
+.impulse-item:hover{background:rgba(255,92,26,.1)}
+.impulse-full{grid-column:1/-1;margin-top:20px}
+/* PATTERNS */
+#patterns{background:var(--bg)}
+.patterns-bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcard{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:border-color .25s,transform .2s}
+.pcard:hover{border-color:var(--border2);transform:translateY(-2px)}
+.pcard.span2{grid-column:span 2}
+.pcard.span3{grid-column:span 3}
+.pcard h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:1.25rem}
+.arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.arch-item{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:14px;font-size:13px;color:var(--muted2);line-height:1.55}
+.arch-item strong{display:block;color:var(--text);font-weight:600;font-size:13px;margin-bottom:4px}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.price-box{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;transition:border-color .2s}
+.price-box:hover{border-color:var(--green)}
+.price-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--green)}
+.price-box.special .price-val{color:var(--orange)}
+.price-desc{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.45}
+.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.formula-item{background:var(--s2);border-left:2px solid var(--green);border-radius:0 10px 10px 0;padding:14px;font-size:13px;color:var(--muted2)}
+.formula-item strong{display:block;color:var(--text);font-weight:600;margin-bottom:3px}
+/* TICKER */
+.ticker-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 0;background:var(--s1);position:relative;z-index:2}
+.ticker{display:flex;white-space:nowrap;animation:ticker 30s linear infinite}
+.ticker-item{font-size:12px;font-weight:600;letter-spacing:1px;color:var(--muted);padding:0 2.5rem;border-right:1px solid var(--border)}
+.ticker-item span{color:var(--orange);margin-right:6px}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+footer{background:var(--s1);border-top:1px solid var(--border);padding:3rem 2.5rem;text-align:center;position:relative;z-index:2}
+.footer-logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--orange),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem}
+footer p{color:var(--muted);font-size:13px}
+@media(max-width:900px){
+  .flow-row{flex-direction:column;align-items:center}
+  .h-conn{display:none}
+  .detail-actions{grid-template-columns:1fr}
+  .kw-layout{grid-template-columns:1fr}
+  .patterns-bento{grid-template-columns:1fr}
+  .pcard.span2,.pcard.span3{grid-column:1}
+  .price-grid{grid-template-columns:repeat(2,1fr)}
+  nav{padding:.8rem 1rem}
+  .nav-links{display:none}
+  section{padding:4rem 1rem}
+  .zigzag-row{display:none}
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">DROPSHIPIQ</div>
+  <div class="nav-links">
+    <a href="#steps">Flowchart</a>
+    <a href="#products">Products</a>
+    <a href="#keywords">Keywords</a>
+    <a href="#patterns">Insights</a>
+  </div>
+  <a href="#steps" class="nav-cta">Start Here →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="live-dot"></span>India Summer 2026 — Elite Intelligence Report</div>
+    <h1>Winning<br><span class="grad">Dropshipping</span><br><span class="stroke">Playbook.</span></h1>
+    <p class="hero-sub">10 breakthrough products · 75+ viral keywords · consumer behavior patterns · your complete launch roadmap — all in one place.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-num" data-count="10">0</div><div class="hstat-lbl">Products</div></div>
+      <div class="hstat"><div class="hstat-num" data-count="75" data-suffix="+">0</div><div class="hstat-lbl">Keywords</div></div>
+      <div class="hstat"><div class="hstat-num" data-count="6" data-suffix=" Steps">0</div><div class="hstat-lbl">Roadmap</div></div>
+      <div class="hstat"><div class="hstat-num">₹1Cr</div><div class="hstat-lbl">Monthly Goal</div></div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#steps" class="btn-primary">View Launch Flowchart →</a>
+      <a href="#products" class="btn-ghost">Browse Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker"></div>
+</div>
+
+<!-- ══ FLOWCHART ══ -->
+<section id="steps">
+  <div class="container">
+    <div class="section-label reveal">Launch Roadmap</div>
+    <h2 class="section-title reveal reveal-delay-1">Your 6-Step <span style="color:var(--orange)">Flowchart</span></h2>
+    <p class="section-sub reveal reveal-delay-2">Click any node to expand the full action checklist. Follow the arrows — this is the exact sequence that builds a profitable store.</p>
+    <div class="flow-outer reveal reveal-delay-3">
+      <div class="flow-canvas" id="flowCanvas">
+        <!-- ROW 1: nodes 0,1,2 left→right -->
+        <div class="flow-row" id="flowRow1">
+          <div class="flow-node" id="node0" onclick="selectNode(0)">
+            <div class="node-top"><div class="node-icon">📱</div><div class="node-num">01</div></div>
+            <div class="node-title">Make Socials</div>
+            <div class="node-sub">Facebook + Instagram profiles</div>
+            <div class="node-badge" style="background:rgba(167,139,250,.12);color:#a78bfa;border-color:rgba(167,139,250,.3)">Foundation</div>
+          </div>
+          <div class="h-conn" id="hc01"><div class="h-line"><div class="h-dot"></div></div><div class="h-arrow">▶</div></div>
+          <div class="flow-node" id="node1" onclick="selectNode(1)">
+            <div class="node-top"><div class="node-icon">🤖</div><div class="node-num">02</div></div>
+            <div class="node-title">Generate AI Ads</div>
+            <div class="node-sub">Viral creatives before spending</div>
+            <div class="node-badge" style="background:rgba(255,92,26,.12);color:#ff5c1a;border-color:rgba(255,92,26,.3)">Creative</div>
+          </div>
+          <div class="h-conn" id="hc12"><div class="h-line"><div class="h-dot"></div></div><div class="h-arrow">▶</div></div>
+          <div class="flow-node" id="node2" onclick="selectNode(2)">
+            <div class="node-top"><div class="node-icon">🤝</div><div class="node-num">03</div></div>
+            <div class="node-title">Contact Supplier</div>
+            <div class="node-sub">IndiaMart / Meesho — sample first</div>
+            <div class="node-badge" style="background:rgba(0,232,122,.12);color:#00e87a;border-color:rgba(0,232,122,.3)">Sourcing</div>
+          </div>
+        </div>
+
+        <!-- ZIGZAG DOWN: drops from right side of row1 to right side of row2 -->
+        <div style="display:flex;justify-content:flex-end;width:calc(190px*3 + 56px*2)">
+          <div class="v-conn" id="vc23"><div class="v-line"><div class="v-dot"></div></div><div class="v-arrow">▼</div></div>
+        </div>
+
+        <!-- ROW 2: nodes 3,4,5 right→left -->
+        <div class="flow-row" id="flowRow2" style="flex-direction:row-reverse">
+          <div class="flow-node" id="node3" onclick="selectNode(3)">
+            <div class="node-top"><div class="node-icon">🛒</div><div class="node-num">04</div></div>
+            <div class="node-title">Build Website</div>
+            <div class="node-sub">Shopify + COD + Hinglish copy</div>
+            <div class="node-badge" style="background:rgba(56,189,248,.12);color:#38bdf8;border-color:rgba(56,189,248,.3)">Store</div>
+          </div>
+          <div class="h-conn" id="hc34" style="flex-direction:row-reverse"><div class="h-arrow" style="transform:scaleX(-1)">▶</div><div class="h-line" style="flex-direction:row-reverse"><div class="h-dot" style="animation-direction:reverse"></div></div></div>
+          <div class="flow-node" id="node4" onclick="selectNode(4)">
+            <div class="node-top"><div class="node-icon">🎯</div><div class="node-num">05</div></div>
+            <div class="node-title">Audience Research</div>
+            <div class="node-sub">Tier 2/3 India targeting on Meta</div>
+            <div class="node-badge" style="background:rgba(255,209,102,.12);color:#ffd166;border-color:rgba(255,209,102,.3)">Research</div>
+          </div>
+          <div class="h-conn" id="hc45" style="flex-direction:row-reverse"><div class="h-arrow" style="transform:scaleX(-1)">▶</div><div class="h-line" style="flex-direction:row-reverse"><div class="h-dot" style="animation-direction:reverse"></div></div></div>
+          <div class="flow-node" id="node5" onclick="selectNode(5)">
+            <div class="node-top"><div class="node-icon">📊</div><div class="node-num">06</div></div>
+            <div class="node-title">Setup & Run Ads</div>
+            <div class="node-sub">Launch → test → scale winners</div>
+            <div class="node-badge" style="background:rgba(244,114,182,.12);color:#f472b6;border-color:rgba(244,114,182,.3)">Scale</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL PANEL -->
+    <div class="flow-detail" id="flowDetail">
+      <div class="detail-header">
+        <div class="detail-icon" id="dIcon"></div>
+        <div>
+          <div class="detail-step-num" id="dNum"></div>
+          <div class="detail-title" id="dTitle"></div>
+        </div>
+        <button class="detail-close" onclick="closeDetail()">✕ Close</button>
+      </div>
+      <div class="detail-desc" id="dDesc"></div>
+      <ul class="detail-actions" id="dActions"></ul>
+      <div class="tools-chips" id="dTools"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRODUCTS ══ -->
+<section id="products">
+  <div class="container">
+    <div class="section-label reveal">Product Intelligence</div>
+    <h2 class="section-title reveal reveal-delay-1">10 Winning <span style="color:var(--orange)">Summer Products</span></h2>
+    <p class="section-sub reveal reveal-delay-2">Each product includes saturation analysis, Hinglish ad hooks, and full keyword research.</p>
+    <div class="products-grid reveal reveal-delay-3" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- ══ KEYWORDS ══ -->
+<section id="keywords">
+  <div class="container">
+    <div class="section-label reveal">Keyword Research</div>
+    <h2 class="section-title reveal reveal-delay-1">Summer 2026 <span style="color:var(--orange)">Keywords</span></h2>
+    <p class="section-sub reveal reveal-delay-2">Viral search terms, hashtags, problem-based queries, and impulse-buy phrases that convert.</p>
+    <div class="kw-layout reveal reveal-delay-3">
+      <div class="kw-box">
+        <h3>🔍 30 Viral Search Keywords</h3>
+        <ul class="kw-list" id="viralKwList"></ul>
+      </div>
+      <div class="kw-right">
+        <div class="kw-box">
+          <h3>📸 20 Instagram Hashtags</h3>
+          <div class="htag-wrap" id="hashtagWrap"></div>
+        </div>
+        <div class="kw-box">
+          <h3>😤 Problem-Based Queries</h3>
+          <ul class="kw-list" id="problemKwList"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="kw-box impulse-full reveal">
+      <h3>💥 Impulse-Buy Trigger Phrases</h3>
+      <div class="impulse-list" id="impulseList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PATTERNS ══ -->
+<section id="patterns">
+  <div class="container">
+    <div class="section-label reveal">Consumer Insights</div>
+    <h2 class="section-title reveal reveal-delay-1">What <span style="color:var(--orange)">Actually Wins</span> in India</h2>
+    <p class="section-sub reveal reveal-delay-2">Behavior patterns, price psychology, and the Summer 2026 brand formula.</p>
+    <div class="patterns-bento reveal reveal-delay-3">
+      <div class="pcard span3">
+        <h3>🌡️ 4 Product Archetypes Dominating Summer 2026</h3>
+        <div class="arch-grid">
+          <div class="arch-item"><strong>Upgraded Basics</strong>Age-old Indian problems with a new twist — wearable, rechargeable, capsule-format, K-beauty-grade. The "why didn't this exist before" moment is the viral trigger.</div>
+          <div class="arch-item"><strong>Emotional Confidence</strong>Anti-sweat pads, sunscreen sticks, cooling rollers — shame + relief = extremely high conversion. Products solving embarrassment convert almost automatically.</div>
+          <div class="arch-item"><strong>Home-Parlour Tools</strong>Devices replacing expensive salon visits. ₹999 vs ₹500/visit — Indian consumers click this logic instantly. High LTV, repeat buyers.</div>
+          <div class="arch-item"><strong>Power Cut Survival</strong>Tier 2/3 load-shedding pain. Any gadget that works during power cuts gets massive automatic reach in UP, Bihar, MP, Rajasthan, Odisha.</div>
+        </div>
+      </div>
+      <div class="pcard span2">
+        <h3>💰 Indian Price Psychology</h3>
+        <div class="price-grid">
+          <div class="price-box"><div class="price-val">₹299</div><div class="price-desc">Zero-risk impulse. "Kya jaata hai try karne mein?"</div></div>
+          <div class="price-box"><div class="price-val">₹499</div><div class="price-desc">Sweet spot. Fast conversion with good reel proof.</div></div>
+          <div class="price-box"><div class="price-val">₹799</div><div class="price-desc">Premium-lite. Needs 1 demo or before/after proof.</div></div>
+          <div class="price-box"><div class="price-val">₹999</div><div class="price-desc">Investment tier. Strong "₹500/visit vs ₹999 one-time" ROI story needed.</div></div>
+          <div class="price-box"><div class="price-val">₹1499+</div><div class="price-desc">Needs retargeting + testimonials. Brand stores only.</div></div>
+          <div class="price-box special"><div class="price-val">₹X9</div><div class="price-desc">Always end in 9. 15–20% higher CTR. Non-negotiable.</div></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <h3>👾 Gen Z Tier 2/3 Behavior</h3>
+        <div style="display:grid;gap:10px">
+          <div class="arch-item"><strong>Scroll-Led Discovery</strong>1 viral reel = 21 lakh searches overnight. The hook decides everything.</div>
+          <div class="arch-item"><strong>COD First</strong>Never go prepaid-only — you'll lose 30–40% of Tier 2/3 orders instantly.</div>
+          <div class="arch-item"><strong>Hinglish Wins</strong>"Instant thanda feel" outperforms "Instant Cooling Sensation" every single time.</div>
+        </div>
+      </div>
+      <div class="pcard span3">
+        <h3>🚀 Winning Brand Formula — Summer 2026</h3>
+        <div class="formula-grid">
+          <div class="formula-item"><strong>Reel First, Store Second</strong>Validate with organic content, then spend on ads. Build the reel before the Shopify store.</div>
+          <div class="formula-item"><strong>Micro-Influencer Army</strong>10–20 creators with 10K–200K followers from Lucknow, Patna, Bhopal > 1 celebrity with 5M from Mumbai.</div>
+          <div class="formula-item"><strong>WhatsApp + COD Trust Stack</strong>WhatsApp confirmation after COD = 40% less RTO. Communicate delivery timelines upfront.</div>
+          <div class="formula-item"><strong>Bundle to Increase AOV</strong>Neck Fan + Cooling Towel = "Summer Survival Combo" at ₹799–₹1299. Bundles improve margins dramatically.</div>
+          <div class="formula-item"><strong>Seasonal Urgency</strong>"Stock khatam hone se pehle order karo" FOMO without lying. India's summer = your 4–5 month window.</div>
+          <div class="formula-item"><strong>Dual Identity Products</strong>Feel modern online, non-disruptive at home. Gen Z lives globally online, traditionally offline.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">DROPSHIPIQ</div>
+  <p>⚡ India Summer 2026 — Elite Dropshipping Intelligence Report · Researched March 2026</p>
+  <p style="margin-top:6px">Think like a ₹1Cr/month brand. Move like a startup. Win like a machine.</p>
+</footer>
+
+<script>
+/* DATA */
+const steps=[
+  {icon:'📱',name:'Make Socials',color:'#a78bfa',label:'STEP 01 — FOUNDATION',
+   desc:'Create dedicated business profiles on Facebook and Instagram before anything else. Your social presence is the trust signal that turns viewers into buyers.',
+   actions:['Create a Facebook Business Page — store name, Shopping category, sharp logo + banner','Create Instagram Business account and link it to your Facebook page via Meta Business Suite','Write a Hinglish bio: "India ka #1 summer gadget store 🔥 COD available | Free delivery"','Post 3–5 organic product demo reels before running any paid ads to seed engagement','Enable Meta Business Suite to manage both platforms from one dashboard'],
+   tools:['Meta Business Suite','Canva (logo/banner)','Instagram Business','Facebook Creator Studio']},
+  {icon:'🤖',name:'Generate AI Ads',color:'#ff5c1a',label:'STEP 02 — CREATIVE',
+   desc:'Use AI tools to create high-converting video ads and static creatives. Focus on reel-style content with Hinglish hooks — the first 3 seconds decide everything.',
+   actions:['Use AdCreative.ai or Canva AI to generate product ad images and banners at scale','Use CapCut or Pictory.ai to create 15–30 sec demo reels with Hinglish voiceover','Script every reel with a strong hook: problem → solution → price, in that exact order','Generate 3–5 ad variants per product to A/B test (different hooks, before/after, testimonial formats)','Add burned-in subtitles — 80%+ of reels are watched mute on Instagram India'],
+   tools:['AdCreative.ai','CapCut','Pictory.ai','Canva AI','ElevenLabs (voiceover)']},
+  {icon:'🤝',name:'Contact Supplier',color:'#00e87a',label:'STEP 03 — SOURCING',
+   desc:'Source from verified Indian suppliers on IndiaMart or Meesho. Negotiate pricing, check MOQ, and order 2–5 sample units before committing to any inventory.',
+   actions:['Go to IndiaMart.com → search your product (e.g. "neck fan wearable bladeless India")','Filter for "Verified Supplier" badge — contact minimum 5 suppliers per product','Ask: unit price at 50/100/500 MOQ, sample availability, shipping timeline, COD support','For Meesho: reseller model works great — low/zero MOQ, logistics automatically handled','Order 2–3 sample units, test quality thoroughly, then lock in supplier before launching ads'],
+   tools:['IndiaMart.com','Meesho Supplier Portal','Alibaba (backup)','Shiprocket (logistics)']},
+  {icon:'🛒',name:'Build Website',color:'#38bdf8',label:'STEP 04 — STORE',
+   desc:'Set up your Shopify store with a clean, mobile-first design. Most Indian buyers visit on mobile — optimize for COD, fast checkout, and Hinglish product copy.',
+   actions:['Start Shopify free trial → choose "Dawn" or "Refresh" theme (both mobile-optimized)','Add top 3 products first. Write product titles in Hinglish and include all relevant keywords','Enable COD via Shiprocket or Delhivery integration — non-negotiable for Tier 2/3 buyers','Install: Loox (reviews), WhatsApp Chat (trust), Razorpay/PayU (payments)','Set up return policy page, about page, and visible WhatsApp number for order support'],
+   tools:['Shopify','Shiprocket / Delhivery','Razorpay / PayU','Loox Reviews','WhatsApp Business']},
+  {icon:'🎯',name:'Audience Research',color:'#ffd166',label:'STEP 05 — RESEARCH',
+   desc:"Research your exact audience on Meta Ads Manager before spending a rupee. The Summer 2026 goldmine is NOT Mumbai — it's Tier 2/3 India aged 18–35.",
+   actions:['Open Meta Ads Manager → Audiences → Create Saved Audience','Age: 18–35. Locations: India — explicitly include Tier 2/3: Lucknow, Patna, Bhopal, Nagpur, Surat','Interests: Online shopping, Meesho, Flipkart, Summer fashion, K-beauty India, Fitness','Use Audience Insights to find which cities, ages, and devices your audience uses most','Build 2–3 audience sets: Broad India, Tier 2/3 only, and Interest-based per product category'],
+   tools:['Meta Ads Manager','Google Trends India','Similarweb','Meta Audience Insights']},
+  {icon:'📊',name:'Setup & Run Ads',color:'#f472b6',label:'STEP 06 — SCALE',
+   desc:'Launch your first campaign with ₹300–500/day. Test 3 creatives, track CPM + CTR + ROAS, then scale what works after 3–5 days.',
+   actions:['Campaign objective: Conversions (if Shopify pixel is set) or Traffic (new stores)','Start with ₹300–500/day per ad set. Run 3 ad sets × 3 creatives = 9 ads for the first test','After 3 days: kill ad sets with CPM >₹80 or CTR <1%. Double budget on winners only','Retarget website visitors (72hr window) with a COD offer or discount hook reel','Scale winning ad sets by 20–30% every 2–3 days — never double overnight or the algo resets'],
+   tools:['Meta Ads Manager','Shopify Pixel','Google Analytics 4','Meta Pixel Helper']},
+];
+
+const products=[
+  {num:'01',name:'Neck Fan 2.0 — Bladeless Wearable Air Cooler',cat:'Wearable Tech · Cooling · Lifestyle',price:'₹599–₹999',sat:'LOW',why:'Bladeless upgraded version looks sleek vs. chunky old versions. Viral globally. India heat waves worsening yearly — functional AND aesthetic. Huge visual demo appeal on Reels.',keywords:['neck fan India','garmi ka jugaad','wearable cooler','portable AC fan','summer gadget 2026','cooler for travel','bina bijli cooler','heat relief device','mini fan wearable','gala cooler fan'],hooks:['Ye pehno aur bhool jao ki garmi hai — India ka naya summer essential 🔥','AC nahi? Power cut hai? Ye neck fan teri problem solve karega — Rs. 799 mein','Reel: Person sweating → puts on neck fan → smiles in relief. Before/after format.'],bar:'#ff5c1a'},
+  {num:'02',name:'Sunscreen Stick SPF 60+ (No White Cast)',cat:'Skincare · UV Protection · Daily Essentials',price:'₹349–₹599',sat:'LOW',why:'K-beauty sunscreen boom hit India in 2025. Stick format = new, visual, shareable. "Tan" is a massive insecurity in India — huge emotional hook.',keywords:['sunscreen stick India','no white cast SPF','tan hatao sunscreen','sunscreen for dark skin','SPF 60 stick','Korean sunscreen India','dhoop se bachao','glassy skin sunscreen','reapply sunscreen travel','invisible sunscreen stick'],hooks:['Dhoop mein nikalna band mat karo — yeh stick laga aur isko bhool jao 🌞','Indian skin pe white cast? Never again. SPF 60 invisible stick — Rs. 399 only.','Side-by-side skin tone test: old sunscreen vs this stick — zero white cast proof.'],bar:'#ffd166'},
+  {num:'03',name:'Cooling Towel Instant Chill — Hyper-Evaporative',cat:'Sports · Outdoor · Cooling',price:'₹299–₹499',sat:'LOW',why:'Viral on global fitness content. Low price = impulse buy. Huge working-class + sports market untapped. Pure reel gold.',keywords:['cooling towel India','instant chill towel','gym towel cooling','garam mausam towel','sports cooling cloth','thanda towel','sweat cool towel','outdoor workers heat','cricket player gear','evaporative cool cloth'],hooks:['Ek baar gala pao — ye towel khud thandi ho jaati hai. Science hai bhai 🧊','Gym ke baad garmi nahi — yeh towel teri sweat ko cooling mein convert karta hai','Live demo: pour water → snap → place on neck → steam rises. Viral format.'],bar:'#38bdf8'},
+  {num:'04',name:'Anti-Humidity Hair Serum Capsules (K-Beauty)',cat:'Haircare · Beauty · Monsoon-Proof',price:'₹399–₹799',sat:'LOW',why:'Hair care ingredient obsession is huge. Capsule format is novel at this scale in India. K-beauty aesthetics = viral visuals. Pre-bridal + dating angles = emotional triggers.',keywords:['anti frizz serum India','hair capsule serum','humidity proof hair','baal silky karo','monsoon hair care','K-beauty hair India','frizzy hair solution','glossy hair serum','travel hair serum','single use serum capsule'],hooks:['Baarish ke baad ye baal hote hain 😭 → Yeh capsule lagao → glass hair ✨','Humidity India ki, baal Korean model jaisa — ek capsule se','Sirf ek capsule todna hai — ye serum khud baalo mein ghus jaata hai 🫙'],bar:'#f472b6'},
+  {num:'05',name:'Portable USB Mini Mist Fan (360° Rotation)',cat:'Smart Gadget · Desk · Power Cut Survival',price:'₹499–₹899',sat:'MED',why:'360° + mist feature vs basic USB fans. Power cuts a massive pain point in UP, Bihar, MP, Rajasthan. Under ₹999 = easy impulse buy.',keywords:['USB mist fan India','bijli cut fan','portable desk fan mist','power bank fan','study room cooler','mini cooler hostel','WFH summer gadget','360 desktop fan','load shedding fan','spray fan portable'],hooks:['Bijli gayi, garmi ayi — ye chhota fan mobile se chalta hai aur mist bhi deta hai 🌬️💧','Hostel mein AC nahi? Bhai yeh jugaad dekh — ₹699 mein summer sorted','Night reel: dark room, power cut, this fan glowing + misting. Aesthetic + functional.'],bar:'#00e87a'},
+  {num:'06',name:'Ice Roller + Gua Sha Combo (Refrigerator-Ready)',cat:'Skincare · De-Puff · Gen Z Beauty',price:'₹349–₹699',sat:'LOW',why:'Skincare tools exploding in India. Ice rollers viral globally. Combo at under ₹699 = incredible value perception.',keywords:['ice roller face India','gua sha roller combo','face depuff tool','cooling face roller','morning skincare tool','glow skin roller','pimple cooling roller','fridge skincare','skin inflammation relief','Korean skincare tools'],hooks:['Subah fridge se nikalo, chehra pe ghuma do — instant glow + thanda feel 🧊✨','Garmi mein skin puffy lagti hai? 2 min mein ye roller depuff karta hai — Rs. 499 combo','Pimple redness? Puffiness? Ye roller 60 seconds mein calm kar deta hai'],bar:'#a78bfa'},
+  {num:'07',name:'Anti-Sweat Underarm Pads (Invisible, Disposable)',cat:'Hygiene · Confidence · Office/College',price:'₹299–₹499',sat:'LOW',why:'Massive embarrassment product — nearly zero competition in India. Unboxing/demo content goes viral. High repeat purchase = high LTV.',keywords:['underarm sweat pads India','paseena stain solution','armpit sweat absorber','shirt sweat guard','interview sweat solution','anti sweat patch','invisible underarm pad','kapde pe daag nahi','office sweat problem','wedding guest sweat fix'],hooks:['Interview dene gaye the, paseene ka dhabba aa gaya 😰 — ye problem aaj khatam','Ye pad shirt ke andar chipak jaata hai — 8 ghante tak ek bhi daag nahi 💯','Demo: white shirt, armpit — pad applied, water poured — zero show-through.'],bar:'#ff5c1a'},
+  {num:'08',name:'Electric Lint Remover + Fabric Shaver (Rechargeable)',cat:'Home · Clothing Care · Lifestyle Upgrade',price:'₹399–₹799',sat:'MED',why:'"Old clothes made new" demo is insanely viral. Indian frugality + aspirational dressing = perfect combo. Before/after is pure reel gold.',keywords:['lint remover India','kapda pilling remover','fabric shaver rechargeable','purane kapde naye karo','sweater fluff remover','woolen pilling fix','electric lint machine','clothes refresher tool','fabric care gadget','kapde ki dekhbhal'],hooks:['Purani t-shirt thi bilkul bekar lagti thi — 2 minute mein bilkul nai ho gayi 😱','Kapde kharidne ki zaroorat nahi — sirf ye ek device aur poora wardrobe naya lagega','ASMR-style reel: fabric shaver running over pilled sweater — satisfying transformation.'],bar:'#ffd166'},
+  {num:'09',name:'Pore Vacuum + Blackhead Suction Device (LED)',cat:'Skincare · Acne · Deep Cleanse',price:'₹799–₹1599',sat:'MED',why:'Blackhead extraction videos mega-viral (100M+ views globally). LED display makes it look premium at low cost.',keywords:['pore vacuum India','blackhead remover device','suction face cleaner','ghar mein facial machine','oily skin solution','T-zone pore cleaner','skin suction tool','home parlour tool','blackhead vacuum 2026','deep pore cleansing'],hooks:['Ye jo andar se nikal raha hai woh dekho 🤢 — pore vacuum results India (gross-out viral)','Parlour mein Rs. 500 jaate hain — ghar mein Rs. 999 ek baar aur 365 din facial','Close-up before/after: blocked nose pores vs. clear smooth skin.'],bar:'#38bdf8'},
+  {num:'10',name:'Electrolyte Hydration Stick Packets (Sugar-Free)',cat:'Health · Hydration · Sports + Daily Use',price:'₹299–₹699',sat:'LOW',why:"Global hydration trend hasn't hit India at scale yet. Desi flavors (jeera, aam panna, imli) = unique positioning. Subscription/repeat buy product.",keywords:['electrolyte powder India','sugar free hydration','aam panna electrolyte','gym hydration packet','summer dehydration cure','ORS alternative India','energy drink healthy','jeera lemon drink','workout recovery drink','paani thakaan cure'],hooks:['Gym ke baad thaka hua feel karte ho? Ye packet paani mein dalo — 5 min mein energy wapas 💪','Aam panna + electrolytes = desi summer hack upgraded — India ka naya health drink','ORS medical lagta hai — yeh drink tasty, healthy aur sugar-free hai. Summer saviour.'],bar:'#00e87a'},
+];
+
+const viralKw=['summer gadgets India 2026','garmi se bachne ke upay','best cooling products India','wearable fan India','sunscreen for Indian skin','portable cooler gadget','summer skincare routine India','heat relief products','anti sweat products India','electrolyte drink India','best products under 999','Hindi summer tips','trending products Instagram India','cool gadgets Meesho','gym water summer India','skin glow summer India','humidity hair problem solution','frizzy hair India monsoon','home facial machine India','blackhead vacuum suction','jugaad summer India','power cut cooler','load shedding fan','hostel summer survival kit','college student gadgets','outdoor worker heat protection','desi health drink summer','pre-monsoon skincare India','impulse buy products India','viral products India 2026'];
+const hashtags=['#IndianSummer2026','#GarmiKaJugaad','#SummerSkincare','#IndiaHeatWave','#CoolingGadgetsIndia','#ViralProductsIndia','#DropshippingIndia','#SummerGadgets','#IndianSkincare','#HindiLifeHacks','#GenZIndia','#Tier2India','#BijliCutJugaad','#KoreanSkinIndia','#CollegeLifeIndia','#HealthyIndiaSummer','#AntiSweat','#GlowUpIndia','#ReelItFeelIt','#DesiProductViral'];
+const problemKw=['garmi mein paseena bahut aata hai','dhoop mein kaise bachein','bijli nahi fan kaise chalaye','kapde pe paseene ka daag','frizzy hair in humidity solution','oily skin summer problem','blackhead kaise hatayein','summer mein thakaan kyun hoti hai','tan remove kaise kare','dehydration symptoms summer','hostel mein garmi kaise sahan kare','interview sweat problem','skin puffy morning summer','purane kapde kaise naye kare'];
+const impulse=['"Sirf ₹499 mein — kya kharidoge nahi?"','"Ek baar try karo — wapas nahi jaoge"','"COD available — bina risk ke order karo"','"Free delivery + 7 din return guarantee"','"Stock limited — abhi order nahi kiya toh late ho jaoge"','"Trending on Instagram — India mein naya hai abhi"','"Results 3 din mein — ya paisa wapas"','"Kitna sasta — aur kitna kaam ka!"'];
+
+/* ── CURSOR ── */
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)})();
+document.querySelectorAll('a,button,.flow-node,.prod-card,.kw-tag,.htag,.price-box').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='18px';cursor.style.height='18px';ring.style.width='54px';ring.style.height='54px';ring.style.borderColor='rgba(255,92,26,.8)'});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='10px';cursor.style.height='10px';ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(255,92,26,.5)'});
+});
+
+/* ── PARTICLES ── */
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+let W,H,pts=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+for(let i=0;i<90;i++)pts.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.3,a:Math.random()*.4+.1});
+(function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,92,26,${p.a})`;ctx.fill()});
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(255,92,26,${.05*(1-d/110)})`;ctx.lineWidth=.5;ctx.stroke()}}
+  requestAnimationFrame(draw);
+})();
+
+/* ── NAV ── */
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>50));
+
+/* ── TICKER ── */
+const td=['🔥 Neck Fan 2.0','💚 Sunscreen Stick SPF 60+','❄️ Cooling Towel','💜 Hair Serum Capsules','🌬️ USB Mist Fan','🧊 Ice Roller + Gua Sha','💪 Anti-Sweat Pads','✂️ Lint Remover','🫧 Pore Vacuum','💧 Electrolyte Packets'];
+const te=document.getElementById('ticker');
+te.innerHTML=[...td,...td,...td,...td].map(t=>`<span class="ticker-item"><span>●</span>${t}</span>`).join('');
+
+/* ── SCROLL REVEAL ── */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* ── COUNT UP ── */
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.done){e.target.dataset.done=1;const t=+e.target.dataset.count,s=e.target.dataset.suffix||'';let c=0;const id=setInterval(()=>{c=Math.min(c+t/40,t);e.target.textContent=Math.round(c)+s;if(c>=t)clearInterval(id)},30)}}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+/* ── FLOWCHART ── */
+/* Node color map */
+const nodeColors=['#a78bfa','#ff5c1a','#00e87a','#38bdf8','#ffd166','#f472b6'];
+/* Apply top-bar colors to nodes */
+[0,1,2,3,4,5].forEach(i=>{
+  const n=document.getElementById('node'+i);
+  n.style.setProperty('--nb',nodeColors[i]);
+  // inject a top bar div
+  const bar=document.createElement('div');
+  bar.style.cssText=`position:absolute;top:0;left:0;right:0;height:2px;background:${nodeColors[i]};transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.22,1,.36,1)`;
+  bar.className='nbar';
+  n.insertBefore(bar,n.firstChild);
+  n.addEventListener('mouseenter',()=>bar.style.transform='scaleX(1)');
+  n.addEventListener('mouseleave',()=>{if(!n.classList.contains('active'))bar.style.transform='scaleX(0)'});
+});
+
+let activeNode=-1;
+function selectNode(i){
+  const wasActive=activeNode===i;
+  document.querySelectorAll('.flow-node').forEach(n=>{n.classList.remove('active');n.querySelector('.nbar').style.transform='scaleX(0)';n.style.borderColor='';n.style.boxShadow=''});
+  document.querySelectorAll('.h-conn,.v-conn').forEach(c=>c.classList.remove('active-conn'));
+  const detail=document.getElementById('flowDetail');
+  if(wasActive){activeNode=-1;detail.classList.remove('open');return}
+  activeNode=i;
+  const node=document.getElementById('node'+i);
+  const c=nodeColors[i];
+  node.classList.add('active');
+  node.querySelector('.nbar').style.transform='scaleX(1)';
+  node.style.borderColor=c;
+  node.style.boxShadow=`0 0 40px ${c}33, 0 20px 60px rgba(0,0,0,.5)`;
+  // light arrows
+  const arrowMap={1:'hc01',2:'hc12',3:'vc23',4:'hc34',5:'hc45'};
+  if(arrowMap[i]){const a=document.getElementById(arrowMap[i]);if(a)a.classList.add('active-conn')}
+  // fill detail
+  const s=steps[i];
+  const di=document.getElementById('dIcon');
+  di.textContent=s.icon;di.style.cssText=`width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;background:${c}22;border:1px solid ${c}44`;
+  document.getElementById('dNum').style.color=c;
+  document.getElementById('dNum').textContent=s.label;
+  document.getElementById('dTitle').textContent=s.name;
+  document.getElementById('dDesc').textContent=s.desc;
+  document.getElementById('dActions').innerHTML=s.actions.map((a,j)=>`<li class="d-action"><div class="a-num" style="background:${c}">${j+1}</div><span>${a}</span></li>`).join('');
+  document.getElementById('dTools').innerHTML=s.tools.map(t=>`<span class="tool-chip">${t}</span>`).join('');
+  detail.classList.add('open');
+  setTimeout(()=>detail.scrollIntoView({behavior:'smooth',block:'nearest'}),120);
+}
+function closeDetail(){
+  activeNode=-1;
+  document.querySelectorAll('.flow-node').forEach(n=>{n.classList.remove('active');n.querySelector('.nbar').style.transform='scaleX(0)';n.style.borderColor='';n.style.boxShadow=''});
+  document.querySelectorAll('.h-conn,.v-conn').forEach(c=>c.classList.remove('active-conn'));
+  document.getElementById('flowDetail').classList.remove('open');
+}
+
+/* ── PRODUCTS ── */
+const pg=document.getElementById('productsGrid');
+products.forEach(p=>{
+  const el=document.createElement('div');el.className='prod-card';
+  el.innerHTML=`<div class="top-bar" style="background:linear-gradient(90deg,${p.bar},${p.bar}88)"></div>
+    <div class="prod-top"><span class="prod-num">PRODUCT ${p.num}</span><span class="sat-tag ${p.sat==='LOW'?'sat-low':'sat-med'}">${p.sat} SAT</span></div>
+    <div class="prod-name">${p.name}</div><div class="prod-cat">${p.cat}</div>
+    <div class="prod-price">${p.price}</div><div class="prod-why">${p.why}</div>
+    <div class="kws-row">${p.keywords.map(k=>`<span class="kw-tag">${k}</span>`).join('')}</div>
+    <div class="hooks-block"><div class="hooks-label">Top Hinglish Ad Hooks</div>${p.hooks.map(h=>`<div class="hook-line">${h}</div>`).join('')}</div>`;
+  pg.appendChild(el);
+});
+
+/* ── KEYWORDS ── */
+document.getElementById('viralKwList').innerHTML=viralKw.map(k=>`<li>${k}</li>`).join('');
+document.getElementById('hashtagWrap').innerHTML=hashtags.map(h=>`<span class="htag">${h}</span>`).join('');
+document.getElementById('problemKwList').innerHTML=problemKw.map(k=>`<li>${k}</li>`).join('');
+document.getElementById('impulseList').innerHTML=impulse.map(i=>`<div class="impulse-item">${i}</div>`).join('');
+</script>
+</body>
+</html>
